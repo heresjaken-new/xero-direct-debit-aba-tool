@@ -9,4 +9,11 @@
     <Company>Baseline Partners</Company>
     <Authors>Jake Gardner</Authors>
   </PropertyGroup>
+
+  <!-- Release builds are published publicly: keep the builder's local folder paths out of the binaries. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=/src/</PathMap>
+  </PropertyGroup>
 </Project>
