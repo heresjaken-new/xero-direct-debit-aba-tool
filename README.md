@@ -70,6 +70,8 @@ dotnet test                      # run the tests
 .\build.ps1 -OutputDir C:\Tools\DirectDebit
 ```
 
+Release builds are self-contained, single-file and **trimmed**: unused parts of .NET are removed, so the exe is about 23 MB instead of 47 MB. The app's own code, ExcelDataReader and all of WinForms are kept whole (see `DirectDebitTool.App.csproj`). If you add a feature that relies on reflection, test the published exe as well as `dotnet run`.
+
 ### Releasing a new version
 
 1. Bump `<Version>` in `Directory.Build.props` (e.g. `1.1.0`).

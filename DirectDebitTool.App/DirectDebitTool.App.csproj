@@ -22,7 +22,27 @@
     <DebugType>none</DebugType>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+    <!--
+      Trimming: drop the parts of .NET the app never uses (XML, data, WinForms designer, debugger support…).
+      Partial mode only trims framework assemblies; the app's own code and ExcelDataReader stay whole.
+      WinForms isn't officially trim-annotated, so it is rooted below and kept complete.
+    -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <_SuppressWinFormsTrimError>true</_SuppressWinFormsTrimError>
+    <!-- Don't let the trimmer write debug-symbol paths (which contain the local build folder) into the output. -->
+    <TrimmerRemoveSymbols>true</TrimmerRemoveSymbols>
+    <!-- Settings and the vault use reflection-based System.Text.Json; keep it switched on. -->
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
   </PropertyGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <TrimmerRootAssembly Include="System.Windows.Forms" />
+    <TrimmerRootAssembly Include="System.Windows.Forms.Primitives" />
+    <TrimmerRootAssembly Include="System.Drawing.Common" />
+    <TrimmerRootAssembly Include="System.Private.Windows.Core" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\DirectDebitTool.Core\DirectDebitTool.Core.csproj" />
