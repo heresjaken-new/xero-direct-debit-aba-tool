@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+publish/
+TestResults/
+.vs/
+*.user
+
+# Never commit private data: client bank details, business settings, generated files
+settings.json
+vault*.dat*
+*.lock
+*.aba
+**/private/
+ABA Files/
+Data/
